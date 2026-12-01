@@ -10,8 +10,11 @@ A premium neon crystal block-puzzle built with a lightweight HTML5 Canvas engine
 - Bomb, lightning, rainbow and score-multiplier power-ups
 - Rotating daily objective, basic achievements, crystal palettes and personal best
 - Local stats and save data; works offline
-- Original synthesised arcade sound effects and ambient electronic music
-- Animated crystal particles, combo shake and local crystal palettes
+- Original procedural home-screen and gameplay synth music, plus arcade sound effects
+- Animated crystal particles, combo impacts, screen shake and native Android vibration
+- Seven-day local login streak gifts and a gem wallet/store for power-ups
+- Google Play Billing integration scaffold for one-time gem packs
+- Custom crystal launcher icon and offline SVG app icon
 - Android APK built by GitHub Actions
 
 ## Build an APK
@@ -33,3 +36,10 @@ This repository contains the first playable implementation. Test on physical dev
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+## Store and publishing setup
+- Create one-time in-app products in Play Console with IDs `bm_gem_pack_small` and `bm_gem_pack_large` before real-money purchases can work.
+- The app uses Google Play Billing; Play Store gift-card/redeem codes are redeemed in Google Play, not entered as custom game codes.
+- The daily login streak and gem wallet currently use local device storage. They are not server-verified and can reset if app data is cleared.
+- Rewarded ads are not connected. Do not advertise ad rewards until an ad network SDK, placements, consent flow, and server-side reward verification are configured.
+- The music is synthesised procedurally with Web Audio; it is an original prototype soundtrack, not a mastered audio soundtrack.
