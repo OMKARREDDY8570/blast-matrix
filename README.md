@@ -5,13 +5,13 @@
 A premium neon crystal block-puzzle built with a lightweight HTML5 Canvas engine and an Android WebView shell. Designed for portrait phones and offline-first play.
 
 ## Features
-- 10×10 board, three-piece tray, tap-to-place and drag placement
+- 10×10 board, three-piece tray, tap-to-place and drag-to-drop controls
 - Simultaneous row/column clears, combo chains and score multipliers
 - Bomb, lightning, rainbow and score-multiplier power-ups
-- Daily objectives, streak rewards, achievements, themes and personal best
+- Rotating daily objective, basic achievements, crystal palettes and personal best
 - Local stats and save data; works offline
-- Synthesised original audio, adaptive music layers, independent volume and haptics
-- Reduced motion and screen-shake controls
+- Original synthesised arcade sound effects and ambient electronic music
+- Animated crystal particles, combo shake and local crystal palettes
 - Android APK built by GitHub Actions
 
 ## Build an APK
