@@ -89,7 +89,7 @@ public class MainActivity extends Activity {
         QueryProductDetailsParams params=QueryProductDetailsParams.newBuilder().setProductList(list).build();
         billing.queryProductDetailsAsync(params,(result,query)->{
             if(result.getResponseCode()==BillingClient.BillingResponseCode.OK && query!=null)
-                for(ProductDetails p:query.getProductDetailsList()) products.put(p.getProductId(),p);
+                for(ProductDetails p:query) products.put(p.getProductId(),p);
         });
     }
     private void launchPurchase(String id) {
