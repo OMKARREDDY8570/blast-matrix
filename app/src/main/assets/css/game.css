@@ -96,3 +96,10 @@ h1{font:700 clamp(33px,9vw,48px)/1.04 'Space Grotesk',sans-serif;letter-spacing:
 .board-wrap{overflow:hidden}
 .primary{border-radius:19px}
 @media(max-height:760px){.home-grid{gap:9px}.tile{min-height:82px;padding:12px;border-radius:17px}.hero{min-height:340px}}
+
+/* High-visibility placement ghost and tactile drag affordance */
+#board,.tray,.piece{touch-action:none}
+#board{cursor:crosshair}
+.piece{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+.piece:active{transform:scale(.97);filter:brightness(1.18)}
+#hint{min-height:24px;font-weight:700;color:#bceeff;text-shadow:0 0 12px #52dfff66}
