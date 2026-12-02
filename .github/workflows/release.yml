@@ -1,0 +1,58 @@
+name: Build and publish GitHub APK release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release version tag"
+        required: true
+        default: "v1.0.0"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Validate game scripts
+        run: |
+          node --check app/src/main/assets/js/game.js
+          node --check app/src/main/assets/js/audio.js
+
+      - name: Build installable APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Prepare release asset
+        run: |
+          mkdir -p release
+          cp app/build/outputs/apk/debug/app-debug.apk "release/Blast-Matrix-${{ inputs.release_tag }}.apk"
+          sha256sum "release/Blast-Matrix-${{ inputs.release_tag }}.apk" > release/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          name: BLAST MATRIX ${{ inputs.release_tag }}
+          target_commitish: ${{ github.sha }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+          files: |
+            release/Blast-Matrix-${{ inputs.release_tag }}.apk
+            release/SHA256SUMS.txt
