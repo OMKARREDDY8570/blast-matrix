@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.os.Build;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -21,6 +23,8 @@ public class MainActivity extends Activity {
     private BillingClient billing;
     private final Map<String, ProductDetails> products = new HashMap<>();
     private boolean billingReady = false;
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
 
     public class BlastBridge {
         @JavascriptInterface public void vibrate(int millis, int amplitude) {
@@ -33,6 +37,9 @@ public class MainActivity extends Activity {
                     else v.vibrate(d);
                 } catch(Exception ignored) {}
             });
+        }
+        @JavascriptInterface public void speak(String phrase) {
+            runOnUiThread(() -> { try { if (ttsReady && tts != null && phrase != null && !phrase.trim().isEmpty()) { String safe=phrase.length()>90?phrase.substring(0,90):phrase; tts.speak(safe,TextToSpeech.QUEUE_FLUSH,null,"blast_voice_"+System.currentTimeMillis()); } } catch(Exception ignored) {} });
         }
         @JavascriptInterface public void buyProduct(String productId) {
             runOnUiThread(() -> launchPurchase(productId));
@@ -47,6 +54,7 @@ public class MainActivity extends Activity {
         getWindow().setNavigationBarColor(Color.rgb(7, 8, 20));
         getWindow().getDecorView().setSystemUiVisibility(0);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        tts = new TextToSpeech(this, status -> { if(status==TextToSpeech.SUCCESS){ int lang=tts.setLanguage(Locale.US); tts.setSpeechRate(0.96f); tts.setPitch(1.06f); ttsReady=lang!=TextToSpeech.LANG_MISSING_DATA&&lang!=TextToSpeech.LANG_NOT_SUPPORTED; } });
         web = new WebView(this);
         web.setBackgroundColor(Color.rgb(7, 8, 20));
         WebSettings s = web.getSettings();
@@ -116,5 +124,5 @@ public class MainActivity extends Activity {
     private void js(String code) { runOnUiThread(()->{if(web!=null) web.evaluateJavascript(code,null);}); }
     @Override protected void onSaveInstanceState(Bundle out) { web.saveState(out); super.onSaveInstanceState(out); }
     @Override public void onBackPressed() { web.evaluateJavascript("window.gameBack && window.gameBack()", null); }
-    @Override protected void onDestroy() { if(billing!=null) billing.endConnection(); if(web!=null) web.destroy(); super.onDestroy(); }
+    @Override protected void onDestroy() { if(billing!=null) billing.endConnection(); if(web!=null) web.destroy(); if(tts!=null){tts.stop();tts.shutdown();} super.onDestroy(); }
 }
