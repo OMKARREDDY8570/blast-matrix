@@ -103,3 +103,7 @@ h1{font:700 clamp(33px,9vw,48px)/1.04 'Space Grotesk',sans-serif;letter-spacing:
 .piece{position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
 .piece:active{transform:scale(.97);filter:brightness(1.18)}
 #hint{min-height:24px;font-weight:700;color:#bceeff;text-shadow:0 0 12px #52dfff66}
+
+/* The placement ghost is intentionally lifted above the fingertip. */
+#board{touch-action:none}
+#hint{color:#d7faff;text-shadow:0 0 15px #48dfff99}
